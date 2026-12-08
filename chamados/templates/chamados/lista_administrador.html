@@ -21,25 +21,7 @@
 
 {% empty %}
 
-    {# TODO backend: apagar os 3 exemplos abaixo e voltar com <p>Nenhum chamado cadastrado.</p> #}
-
-    <h3>Problema no e-mail</h3>
-    <p>Solicitante: André Felipe</p>
-    <p>Status: Aberto</p>
-    <a href="{% url 'detalhe_chamado_admin' 1 %}">Ver detalhes</a>
-    <hr>
-
-    <h3>Acesso ao sistema</h3>
-    <p>Solicitante: Fernanda Lima</p>
-    <p>Status: Em andamento</p>
-    <a href="{% url 'detalhe_chamado_admin' 2 %}">Ver detalhes</a>
-    <hr>
-
-    <h3>Impressora não funciona</h3>
-    <p>Solicitante: Juliana Costa</p>
-    <p>Status: Resolvido</p>
-    <a href="{% url 'detalhe_chamado_admin' 3 %}">Ver detalhes</a>
-    <hr>
+    <p>Nenhum chamado cadastrado.</p>
 
 {% endfor %}
 {% endblock %}

@@ -26,18 +26,10 @@
     </form>
 
 {% empty %}
-    {# TODO backend: apagar o exemplo abaixo e voltar com <p>Não existem chamados disponíveis.</p> #}
-    <hr>
+    <p>Não existem chamados disponíveis.</p>
+    
 
-    <h3>Problema no e-mail</h3>
-    <p>Não estou conseguindo enviar e-mails pelo Outlook.</p>
-    <p>Prioridade: Média</p>
-    <a href="{% url 'detalhe_chamado_tecnico' 1 %}">Ver detalhes</a>
-
-    <form method="POST" action="{% url 'assumir_chamado' 1 %}">
-        {% csrf_token %}
-        <button type="submit">Assumir chamado</button>
-    </form>
+   
 {% endfor %}
 
 
@@ -55,17 +47,8 @@
     </a>
 
 {% empty %}
-    {# TODO backend: apagar os exemplos abaixo e voltar com <p>Você ainda não assumiu nenhum chamado.</p> #}
-    <hr>
+    <p>Você ainda não assumiu nenhum chamado.</p>
+    
 
-    <h3>Acesso ao sistema</h3>
-    <p>Status: Em andamento</p>
-    <a href="{% url 'detalhe_chamado_tecnico' 2 %}">Ver detalhes</a>
-
-    <hr>
-
-    <h3>Impressora não funciona</h3>
-    <p>Status: Resolvido</p>
-    <a href="{% url 'detalhe_chamado_tecnico' 3 %}">Ver detalhes</a>
 {% endfor %}
 {% endblock %}
