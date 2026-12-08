@@ -4,16 +4,8 @@
 {% endcomment %}
 {% with pk=request.resolver_match.kwargs.pk %}
 
-{# TODO backend: remover os |default (valores de exemplo) quando a view enviar o chamado #}
-<h1>{{ chamado.titulo|default:'Problema no e-mail' }}</h1>
 
-<p>{{ chamado.descricao|default:'Não estou conseguindo enviar e-mails pelo Outlook. Aparece uma mensagem de erro toda vez que tento enviar.' }}</p>
 
-<p>Prioridade: {{ chamado.get_prioridade_display|default:'Média' }}</p>
-
-<p>Status: {{ chamado.get_status_display|default:'Aberto' }}</p>
-
-<p>Solicitante: {{ chamado.solicitante.username|default:'André Felipe' }}</p>
 
 <p>
     Técnico responsável:
@@ -37,16 +29,8 @@
 
 {% empty %}
 
-    {# TODO backend: apagar os 2 exemplos abaixo e voltar com <p>Nenhum comentário ainda.</p> #}
-    <p>
-        <strong>André Felipe:</strong>
-        O problema começou hoje de manhã.
-    </p>
-
-    <p>
-        <strong>Suporte:</strong>
-        Olá, estamos verificando o problema e retornaremos em breve.
-    </p>
+    <p>Nenhum comentário ainda.</p>
+   
 
 {% endfor %}
 
@@ -58,17 +42,16 @@
 
     {% csrf_token %}
 
-    {# TODO backend: trocar o campo abaixo por {{ form.as_p }} #}
+  
     <p>
-        <label for="texto">Comentário</label>
-        <textarea id="texto" name="texto"></textarea>
+    {{ form.as_p }}
     </p>
 
     <button type="submit">Enviar comentário</button>
 
 </form>
 
-{# Só o técnico vê a área de gerenciar. TODO backend: só para o técnico responsável (chamado.responsavel == request.user) #}
+
 {% if gerenciar %}
 
     <hr>
@@ -95,7 +78,18 @@
 
     {% endif %}
 
+    {% if chamado.status == 'em_andamento' %}
+    <form method="POST" action="{% url 'atualizar_status' pk %}">
+        {% csrf_token %}
+        <input type="hidden" name="status" value="resolvido">
+        <button type="submit">Marcar como resolvido</button>
+    </form>
+    {% endif %}
+
 {% endif %}
+
+{% if pode_editar %}<a href="{% url 'editar_chamado' pk %}">Editar chamado</a>{% endif %}
+{% if pode_excluir %}<a href="{% url 'excluir_chamado' pk %}">Excluir chamado</a>{% endif %}
 
 <a href="{% url voltar %}">
     Voltar aos chamados
