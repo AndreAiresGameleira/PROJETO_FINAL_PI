@@ -5,7 +5,7 @@
 {% block content %}
 <h1>Desativar usuário</h1>
 
-<p>Tem certeza que deseja desativar este usuário?</p>
+<p>Tem certeza que deseja desativar <strong>{{ perfil.usuario.username }}</strong>?</p>
 
 <form method="POST">
     {% csrf_token %}

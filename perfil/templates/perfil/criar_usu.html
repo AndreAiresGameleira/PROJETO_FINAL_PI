@@ -9,17 +9,7 @@
 
     {% csrf_token %}
 
-    {# TODO backend: trocar por {{ form.as_p }} #}
-    <p><label>Usuário</label><input type="text"></p>
-    <p><label>Tipo</label>
-        <select>
-            <option>Solicitante</option>
-            <option>Técnico</option>
-            <option>Administrador</option>
-        </select>
-    </p>
-    <p><label>Telefone</label><input type="text"></p>
-    <p><label>Setor</label><input type="text"></p>
+    {{ form.as_p }}
 
     <button type="submit">Cadastrar usuário</button>
 
