@@ -39,10 +39,11 @@
 
         <main class="conteudo">
             {% if messages %}
-                <ul class="mensagens">
+            <ul class="mensagens">
                 {% for m in messages %}<li class="{{ m.tags }}">{{ m }}</li>{% endfor %}
-                </ul>
+            </ul>
             {% endif %}
+
             {% block content %}{% endblock %}
         </main>
 

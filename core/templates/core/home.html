@@ -16,9 +16,15 @@
             um chamado e acompanha o andamento, e quem atende sabe o que fazer primeiro.
         </p>
 
-        <a href="{% url 'login' %}">
-            <button type="button">Fazer login</button>
-        </a>
+        {% if user.is_authenticated %}
+            <a href="{% url 'painel' %}">
+                <button type="button">Ir para o painel</button>
+            </a>
+        {% else %}
+            <a href="{% url 'login' %}">
+                <button type="button">Fazer login</button>
+            </a>
+        {% endif %}
 
         <div class="home-infos">
             <div>
