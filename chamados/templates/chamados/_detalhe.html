@@ -59,7 +59,7 @@
         <button type="submit">Marcar como resolvido</button>
     </form>
     {% endif %}
-    
+
     {% if chamado.status != 'fechado' %}
 
         <form method="POST" action="{% url 'atualizar_status' pk %}">
