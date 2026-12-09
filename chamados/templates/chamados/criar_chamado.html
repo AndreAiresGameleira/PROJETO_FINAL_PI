@@ -3,24 +3,14 @@
 {% block title %}Adicionar chamado{% endblock %}
 
 {% block content %}
-<h1>{{ titulo_pagina|default:"Adicionar chamado" }}</h1>
+{{ titulo_pagina|default:"Adicionar chamado" }}
 
 <form method="POST">
 
     {% csrf_token %}
 
-    <p>
-        {{ form.as_p }}
-    </p>
-
-    <p>
-        {{ form.as_p }}
-    </p>
-
-    <p>
-        {{ form.as_p }}
-    </p>
-
+    {{ form.as_p }}
+    
     <button type="submit">Cadastrar chamado</button>
 
 </form>

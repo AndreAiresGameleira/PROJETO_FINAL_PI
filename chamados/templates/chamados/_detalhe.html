@@ -4,9 +4,6 @@
 {% endcomment %}
 {% with pk=request.resolver_match.kwargs.pk %}
 
-
-
-
 <p>
     Técnico responsável:
     {% if chamado.responsavel %}
@@ -42,10 +39,7 @@
 
     {% csrf_token %}
 
-  
-    <p>
     {{ form.as_p }}
-    </p>
 
     <button type="submit">Enviar comentário</button>
 
@@ -58,6 +52,14 @@
 
     <h2>Gerenciar chamado</h2>
 
+    {% if chamado.status == 'em_andamento' %}
+    <form method="POST" action="{% url 'atualizar_status' pk %}">
+        {% csrf_token %}
+        <input type="hidden" name="status" value="resolvido">
+        <button type="submit">Marcar como resolvido</button>
+    </form>
+    {% endif %}
+    
     {% if chamado.status != 'fechado' %}
 
         <form method="POST" action="{% url 'atualizar_status' pk %}">
@@ -76,14 +78,6 @@
 
         <p>Este chamado já foi fechado!</p>
 
-    {% endif %}
-
-    {% if chamado.status == 'em_andamento' %}
-    <form method="POST" action="{% url 'atualizar_status' pk %}">
-        {% csrf_token %}
-        <input type="hidden" name="status" value="resolvido">
-        <button type="submit">Marcar como resolvido</button>
-    </form>
     {% endif %}
 
 {% endif %}
