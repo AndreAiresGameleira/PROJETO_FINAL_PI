@@ -244,3 +244,10 @@ tr:last-child td { border-bottom: 0; }
 @media (prefers-reduced-motion: reduce) {
     * { transition: none !important; animation: none !important; }
 }
+
+
+/* Mensagens (messages do Django) */
+.mensagens { list-style: none; margin: 0 0 1rem; padding: 0; }
+.mensagens li { padding: .6rem .9rem; border-radius: 8px; margin-bottom: .5rem; background: rgba(255,255,255,.06); }
+.mensagens li.success { border-left: 4px solid #4cd68a; }
+.mensagens li.error { border-left: 4px solid #ff6b8b; }

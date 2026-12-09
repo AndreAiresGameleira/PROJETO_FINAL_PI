@@ -1,11 +1,12 @@
 from functools import wraps
+
 from django.contrib.auth.decorators import login_required
 from django.core.exceptions import PermissionDenied
 from django.shortcuts import redirect
 
 
 def perfil_requerido(*tipos):
-    """Exige login e que o perfil do usuário esteja em `tipos`."""
+    """Exige login e que o perfil do usuário seja um dos `tipos` informados."""
     def decorator(view_func):
         @login_required
         @wraps(view_func)

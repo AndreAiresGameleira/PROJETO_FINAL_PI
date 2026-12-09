@@ -8,5 +8,7 @@
 {% block content %}
 <h1>Perfil não encontrado</h1>
 
-<p>Esta conta ainda não possui um perfil configurado.</p>
+<p>Esta conta ainda não possui um perfil configurado. Peça a um administrador para configurá-lo.</p>
+
+<a href="{% url 'logout' %}">Sair</a>
 {% endblock %}

@@ -8,10 +8,10 @@
 {% block content %}
 <h1>Deseja sair do sistema?</h1>
 
-{# TODO backend: voltar para <form method="POST"> com csrf_token e fazer logout(request) na view #}
-<a href="{% url 'home' %}">
-    <button type="button">Sim, sair</button>
-</a>
+<form method="POST">
+    {% csrf_token %}
+    <button type="submit">Sim, sair</button>
+</form>
 
-<a href="/">Cancelar</a>
+<a href="{% url 'painel' %}">Cancelar</a>
 {% endblock %}
