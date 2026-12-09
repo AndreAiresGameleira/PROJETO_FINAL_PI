@@ -11,9 +11,32 @@
 
 <hr>
 
-<p>Nenhum usuário cadastrado.</p>
+{% for perfil in perfis %}
 
-{# TODO backend: listar os usuários com links para editar e desativar #}
-<a href="{% url 'editar_usuario' 1 %}">Editar (exemplo)</a>
-<a href="{% url 'desativar_usu' 1 %}">Desativar (exemplo)</a>
+    <h3>{{ perfil.usuario.username }}</h3>
+
+    <p>
+        {{ perfil.get_tipo_display }}
+        · Setor: {{ perfil.setor|default:"-" }}
+        · Telefone: {{ perfil.telefone|default:"-" }}
+    </p>
+
+    <p>
+        Situação:
+        {% if perfil.usuario.is_active %}Ativo{% else %}Inativo{% endif %}
+    </p>
+
+    <a href="{% url 'editar_usuario' perfil.pk %}">Editar</a>
+
+    {% if perfil.usuario.is_active %}
+        <a href="{% url 'desativar_usu' perfil.pk %}">Desativar</a>
+    {% endif %}
+
+    <hr>
+
+{% empty %}
+
+    <p>Nenhum usuário cadastrado.</p>
+
+{% endfor %}
 {% endblock %}
