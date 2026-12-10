@@ -115,3 +115,69 @@ def detalhe_chamado_tecnico(request, pk):
 def detalhe_chamado_admin(request, pk):
     chamado = get_object_or_404(Chamado, pk=pk)
     return _detalhe(request, 'chamados/detalhe_chamado_admin.html', chamado, pode_excluir=True)
+
+def _comentar(request, chamado, destino):
+    if chamado.status == Chamado.Status.FECHADO:
+        messages.error(request, 'Chamado fechado não aceita novos comentários.')
+    else:
+        form = ComentarioForm(request.POST)
+        if form.is_valid():
+            comentario = form.save(commit=False)
+            comentario.chamado = chamado
+            comentario.autor = request.user
+            comentario.save()
+            messages.success(request, 'Comentário enviado.')
+        else:
+            messages.error(request, 'Escreva um comentário antes de enviar.')
+    return redirect(destino, pk=chamado.pk)
+
+
+@perfil_requerido(SOLICITANTE)
+@require_POST
+def adicionar_comentario(request, pk):
+    chamado = get_object_or_404(Chamado, pk=pk, solicitante=request.user)
+    return _comentar(request, chamado, 'detalhe_chamado')
+
+
+@perfil_requerido(TECNICO)
+@require_POST
+def adicionar_comentario_tecnico(request, pk):
+    return _comentar(request, _chamado_do_tecnico(request, pk), 'detalhe_chamado_tecnico')
+
+
+@perfil_requerido(ADMIN)
+@require_POST
+def adicionar_comentario_admin(request, pk):
+    return _comentar(request, get_object_or_404(Chamado, pk=pk), 'detalhe_chamado_admin')
+
+@perfil_requerido(TECNICO)
+@require_POST
+def assumir_chamado(request, pk):
+    assumidos = Chamado.objects.filter(
+        pk=pk, status=Chamado.Status.ABERTO, responsavel__isnull=True
+    ).update(
+        responsavel=request.user,
+        status=Chamado.Status.EM_ANDAMENTO,
+        atualizado_em=timezone.now(),
+    )
+    if assumidos:
+        messages.success(request, 'Chamado assumido.')
+    else:
+        messages.error(request, 'Este chamado não está mais disponível.')
+    return redirect('lista_tecnico')
+
+
+@perfil_requerido(TECNICO)
+@require_POST
+def atualizar_status(request, pk):
+    chamado = get_object_or_404(Chamado, pk=pk, responsavel=request.user)
+    novo = request.POST.get('status')
+    if chamado.status == Chamado.Status.FECHADO:
+        messages.error(request, 'Chamado já fechado.')
+    elif novo in (Chamado.Status.RESOLVIDO, Chamado.Status.FECHADO):
+        chamado.status = novo
+        chamado.save()
+        messages.success(request, 'Status atualizado.')
+    else:
+        messages.error(request, 'Status inválido.')
+    return redirect('detalhe_chamado_tecnico', pk=pk)
