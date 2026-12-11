@@ -1,0 +1,8 @@
+{% extends base %}
+{% block title %}Excluir chamado{% endblock %}
+{% block content %}
+<h1>Excluir chamado</h1>
+<p>Tem certeza que deseja excluir <strong>{{ chamado.titulo }}</strong>? Isso não pode ser desfeito.</p>
+<form method="POST">{% csrf_token %}<button type="submit">Sim, excluir</button></form>
+<a href="{% url destino %}">Cancelar</a>
+{% endblock %}
