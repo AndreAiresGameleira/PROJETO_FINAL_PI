@@ -17,4 +17,6 @@ urlpatterns = [
     path('<int:pk>/comentar/administrador/', views.adicionar_comentario_admin, name='adicionar_comentario_admin'),
     path('<int:pk>/assumir/', views.assumir_chamado, name='assumir_chamado'),
     path('<int:pk>/status/', views.atualizar_status, name='atualizar_status'),
+    path('<int:pk>/editar/', views.editar_chamado, name='editar_chamado'),
+    path('<int:pk>/excluir/', views.excluir_chamado, name='excluir_chamado'),
 ]

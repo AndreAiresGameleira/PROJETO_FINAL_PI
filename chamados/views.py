@@ -181,3 +181,34 @@ def atualizar_status(request, pk):
     else:
         messages.error(request, 'Status inválido.')
     return redirect('detalhe_chamado_tecnico', pk=pk)
+
+@perfil_requerido(SOLICITANTE)
+def editar_chamado(request, pk):
+    chamado = get_object_or_404(Chamado, pk=pk, solicitante=request.user)
+    if chamado.status != Chamado.Status.ABERTO or chamado.responsavel_id:
+        messages.error(request, 'Este chamado não pode mais ser editado.')
+        return redirect('detalhe_chamado', pk=pk)
+    form = ChamadoForm(request.POST or None, instance=chamado)
+    if request.method == 'POST' and form.is_valid():
+        form.save()
+        messages.success(request, 'Chamado atualizado.')
+        return redirect('detalhe_chamado', pk=pk)
+    return render(request, 'chamados/criar_chamado.html',
+                  {'form': form, 'titulo_pagina': 'Editar chamado'})
+
+@perfil_requerido(SOLICITANTE, ADMIN)
+def excluir_chamado(request, pk):
+    if request.user.perfil.tipo == ADMIN:
+        chamado = get_object_or_404(Chamado, pk=pk)
+        base, destino = 'base_administrador.html', 'lista_administrador'
+    else:
+        chamado = get_object_or_404(
+            Chamado, pk=pk, solicitante=request.user,
+            status=Chamado.Status.ABERTO, responsavel__isnull=True)
+        base, destino = 'base_solicitante.html', 'lista_chamados'
+    if request.method == 'POST':
+        chamado.delete()
+        messages.success(request, 'Chamado excluído.')
+        return redirect(destino)
+    return render(request, 'chamados/excluir_chamado.html',
+                  {'chamado': chamado, 'base': base, 'destino': destino})
